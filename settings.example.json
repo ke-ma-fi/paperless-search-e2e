@@ -1,0 +1,49 @@
+{
+  // URL of your paperless-ngx instance (no trailing slash)
+  // Examples: "http://localhost:8000", "https://paperless.example.com"
+  "baseUrl": "http://localhost:8000",
+
+  // Number of times each search term is benchmarked (more = more reliable averages)
+  "runsPerTerm": 3,
+
+  // Run one un-timed warmup request per term before measuring.
+  // Recommended: true — warms up server-side caches for fairer comparisons.
+  "warmup": true,
+
+  // Page size used by your paperless instance (default is 50).
+  // Must match your instance's DEFAULT_PAGE_SIZE setting.
+  "pageSize": 50,
+
+  // How many additional pages to benchmark for searches with many results.
+  // Set to 0 to skip pagination benchmarking entirely.
+  "paginationDepth": 3,
+
+  // Wait for all network requests to settle between runs.
+  // Slightly slower but gives more consistent results.
+  "waitForNetworkIdle": true,
+
+  // Directory where benchmark reports (markdown + JSON) are saved.
+  // Created automatically if it doesn't exist. Relative to e2e/.
+  "outputDir": "results",
+
+  // Search terms to benchmark. Use terms that represent real searches on your instance.
+  // A mix of common terms (many results) and specific terms (few results) gives a full picture.
+  "searchTerms": [
+    "invoice",
+    "2024",
+    "contract",
+    "Rechnung",
+    "letter"
+  ],
+
+  // CSS selector for an element that only appears after successful login.
+  // null = auto-detect using the /dashboard URL (works for most instances).
+  // Set this if your instance uses a custom frontend or non-standard routes.
+  // Example: "app-dashboard", ".dashboard-container", "#main-content"
+  "loginDetectionSelector": null,
+
+  // Run the benchmark browser in headless mode (no visible window).
+  // Only works if you already have a saved auth session (playwright/.auth/user.json).
+  // The login setup step always runs with a visible window.
+  "headless": false
+}

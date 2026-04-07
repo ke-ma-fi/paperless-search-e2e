@@ -1,0 +1,7 @@
+node_modules/
+results/
+playwright/.auth/
+playwright-report/
+test-results/
+dist/
+settings.json

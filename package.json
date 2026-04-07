@@ -1,0 +1,18 @@
+{
+  "name": "paperless-ngx-benchmark",
+  "version": "1.0.0",
+  "description": "Playwright-based performance benchmark suite for paperless-ngx instances",
+  "private": true,
+  "scripts": {
+    "benchmark": "npx playwright test",
+    "benchmark:headless": "cross-env BENCHMARK_HEADLESS=true npx playwright test",
+    "benchmark:custom": "npx playwright test",
+    "install:browsers": "npx playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "cross-env": "^7.0.3",
+    "typescript": "^5.6.0"
+  }
+}
